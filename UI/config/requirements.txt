@@ -1,0 +1,10 @@
+# Тонкий бэкенд тренажёра (режим поиска удалён).
+# Совпадает с тяжёлым окружением основного проекта .venv-relations
+# (qdrant-client + transformers + torch уже там; добавлены fastapi + uvicorn).
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pydantic>=2.10,<3
+qdrant-client>=1.7
+transformers>=4.40          # RU-NLI проверка открытых ответов (entailment/contradiction)
+sentence-transformers>=2.2  # e5-base — косинусный тематический гейт для открытых ответов
+torch>=2.0                  # бэкенд NLI + эмбеддера (CPU достаточно)

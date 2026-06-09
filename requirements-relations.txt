@@ -1,0 +1,19 @@
+# Зависимости для relation_matcher/predict_relations.py — разметка типа связи (UML)
+# дообученной моделью rubert. Ставить в ОТДЕЛЬНОЕ окружение (не в основной DSL .venv):
+#
+#   python -m venv .venv-relations
+#   .venv-relations/Scripts/pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   .venv-relations/Scripts/pip install -r requirements-relations.txt
+#
+# (torch ставится отдельной строкой с CPU-индексом, чтобы не тянуть гигабайты CUDA.)
+
+transformers>=4.40        # загрузка/инференс BertForSequenceClassification
+torch>=2.0                # бэкенд (CPU-сборки достаточно)
+pymorphy3                 # нормализация словоформ для разметки [ENT1]/[ENT2]
+pymorphy3-dicts-ru        # русский словарь к pymorphy3
+scikit-learn              # метрики accuracy/F1 (--eval, обучение)
+PyYAML                    # парсинг DSL в resolve_ontology.py
+
+# Только для ДООБУЧЕНИЯ (training/train_model_v2.py); для инференса не нужны:
+datasets                  # подготовка датасета для Trainer
+accelerate                # бэкенд обучения transformers.Trainer

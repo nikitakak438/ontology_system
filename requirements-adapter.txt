@@ -1,0 +1,14 @@
+# Зависимости для build_chunks_dataset.py (Шаг 4: эмбеддинги + Qdrant).
+# Сам DSL они НЕ требуют — ставить только когда дойдёте до загрузки в Qdrant.
+#   pip install -r requirements-adapter.txt
+# Dry-run (извлечение кусков + JSONL) работает БЕЗ этих пакетов, только с PyYAML.
+
+qdrant-client>=1.7          # векторная БД (встроенный режим path= или сервер)
+sentence-transformers>=2.2  # эмбеддинги intfloat/multilingual-e5-base (тянет torch)
+
+# Бэкенд тренажёра UI/api.py (читает вопросы из Qdrant, проверяет ответы эмбеддингом):
+fastapi>=0.115
+uvicorn[standard]>=0.34
+
+# Необязательно — более качественная очистка LaTeX (математика и т.п.):
+# pylatexenc>=2.10
